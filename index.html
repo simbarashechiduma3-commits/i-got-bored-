@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Angelina ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --initials: "A  S"; /* 💕 YOUR INITIALS */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ff7aa2, #ff4d6d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* INITIALS BACKGROUND */
+    body::before {
+      content: var(--initials);
+      position: absolute;
+      inset: -60%;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      letter-spacing: 3rem;
+      line-height: 5rem;
+      color: rgba(255,255,255,0.07);
+      transform: rotate(-25deg);
+      animation: slide 50s linear infinite;
+      white-space: pre-wrap;
+    }
+
+    @keyframes slide {
+      from { transform: rotate(-25deg) translateY(0); }
+      to { transform: rotate(-25deg) translateY(250px); }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px);
+      border-radius: 30px;
+      padding: 40px 30px;
+      max-width: 450px;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .question {
+      font-size: 1.3rem;
+      margin-top: 25px;
+      font-weight: 600;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 28px;
+      border-radius: 40px;
+      border: none;
+      background: white;
+      color: #ff4d6d;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: float 7s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIRST VIEW -->
+  <div class="card" id="card1">
+    <h1>Angelina ❤️</h1>
+    <p>
+      I don’t know how you do it, but somehow you make ordinary moments feel
+      important. Even the quiet ones. Even the random ones.
+    </p>
+    <p>
+      From the way you smile to the way you say my name, you’ve slowly
+      become my favourite part of every day.
+    </p>
+    <p>
+      This is from your boyfriend — <strong>Simba</strong>,
+      the one you call <strong>Bahbah</strong> 😌
+    </p>
+
+    <div class="question">
+      Will you be my Valentine? 💌
+    </div>
+
+    <button onclick="sayYes()">Yes ❤️</button>
+  </div>
+
+  <!-- YES VIEW -->
+  <div class="card hidden" id="card2">
+    <h1>🥹❤️</h1>
+    <p>
+      obviously ubuza Vuma coz u love me sice this is our first
+      I wanna make it special for both of us bby
+      I love u too much
+    </p>
+    <p>
+      always yours ❤️  
+      <strong>— Simba (Bahbah)</strong>
+    </p>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("card1").classList.add("hidden");
+      document.getElementById("card2").classList.remove("hidden");
+      hearts();
+    }
+
+    function hearts() {
+      setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = Math.random() * 24 + 16 + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }, 350);
+    }
+  </script>
+
+</body>
+</html>
